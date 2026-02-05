@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        width: 100vw;
+        background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+        position: relative;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 2.5rem;
+        color: #5a0f2e;
+        margin-top: 40px;
+        text-transform: uppercase;
+    }
+
+    .yes, .no {
+        padding: 15px 35px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+        position: absolute;
+    }
+
+    .yes {
+        background: #ff4d6d;
+        color: white;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 100px;
+    }
+
+    .no {
+        background: #6c757d;
+        color: white;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 40px;
+    }
+
+    .no:hover {
+        transform: translateX(-50%) scale(1.1);
+    }
+
+    .try-again {
+        position: absolute;
+        color: #7a0026;
+        font-weight: bold;
+        animation: pop 0.4s ease;
+    }
+
+    @keyframes pop {
+        from { transform: scale(0); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    .celebrate {
+        position: absolute;
+        pointer-events: none;
+        animation: float 3s linear forwards;
+    }
+
+    @keyframes float {
+        from { transform: translateY(0) scale(1); opacity: 1; }
+        to { transform: translateY(-300px) scale(1.5); opacity: 0; }
+    }
+
+    /* Author signature at bottom right */
+    .author {
+        position: fixed;
+        bottom: 10px;
+        right: 15px;
+        font-size: 0.9rem;
+        color: #5a0f2e;
+        font-weight: bold;
+        opacity: 0.7;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>CAN YOU PLEASE BE MY VALENTINE ? 💕</h1>
+<button class="yes" id="yesBtn">YES 💖</button>
+<button class="no" id="noBtn">NO 😢</button>
+
+<!-- Author signature -->
+<div class="author">Makgasane Tshepo</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+// Make No button run away on hover
+noBtn.addEventListener("mouseover", moveNoButton);
+
+function moveNoButton() {
+    const vw = window.innerWidth - noBtn.offsetWidth;
+    const vh = window.innerHeight - noBtn.offsetHeight;
+
+    const x = Math.random() * vw;
+    const y = Math.random() * vh;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    showTryAgain();
+}
+
+function showTryAgain() {
+    const text = document.createElement("div");
+    text.className = "try-again";
+    text.innerText = "Try again 💔";
+    text.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    text.style.top = Math.random() * (window.innerHeight - 30) + "px";
+    document.body.appendChild(text);
+}
+
+yesBtn.addEventListener("click", () => {
+    // Remove all try-again texts
+    document.querySelectorAll(".try-again").forEach(el => el.remove());
+
+    // Update message
+    document.body.innerHTML = "<h1 style='text-align:center;margin-top:40px;'>I LOVE MY SKATABOL ❤️💖</h1>" +
+        "<p style='text-align:center;font-size:1.4rem; text-transform: uppercase;'>You just made my heart explode.</p>" +
+        "<div class='author'>Makgasane Tshepo</div>"; // Keep author visible
+
+    // Celebration
+    for (let i = 0; i < 60; i++) {
+        celebrate();
+    }
+});
+
+function celebrate() {
+    const el = document.createElement("div");
+    const emojis = ["❤️", "💐", "✨", "🎆"];
+    el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    el.className = "celebrate";
+    el.style.left = Math.random() * window.innerWidth + "px";
+    el.style.top = window.innerHeight + "px";
+    el.style.fontSize = Math.random() * 30 + 20 + "px";
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 3000);
+}
+</script>
+
+</body>
+</html>
